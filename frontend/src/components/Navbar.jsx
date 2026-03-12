@@ -27,17 +27,25 @@ export default function Navbar() {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-6">
             <Link to="/browse" className="text-gray-700 hover:text-blue-600">
-              Browse Bikes
+              🚲 Rent
+            </Link>
+            <Link to="/shop-bikes" className="text-gray-700 hover:text-green-600">
+              🛒 Shop
             </Link>
             {user && user.role === 'bike_owner' && (
               <Link to="/add-bike" className="text-gray-700 hover:text-blue-600">
-                Add Bike
+                + Add Bike
               </Link>
             )}
             {user && (
-              <Link to="/dashboard" className="text-gray-700 hover:text-blue-600">
-                Dashboard
-              </Link>
+              <>
+                <Link to="/dashboard" className="text-gray-700 hover:text-blue-600">
+                  Dashboard
+                </Link>
+                <Link to="/my-sales" className="text-gray-700 hover:text-purple-600">
+                  📊 Sales
+                </Link>
+              </>
             )}
 
             {user ? (
@@ -83,17 +91,25 @@ export default function Navbar() {
         {isMenuOpen && (
           <div className="md:hidden pb-4 border-t">
             <Link to="/browse" className="block py-2 text-gray-700 hover:text-blue-600">
-              Browse Bikes
+              🚲 Rent Bikes
+            </Link>
+            <Link to="/shop-bikes" className="block py-2 text-gray-700 hover:text-green-600">
+              🛒 Shop Bikes
             </Link>
             {user && user.role === 'bike_owner' && (
               <Link to="/add-bike" className="block py-2 text-gray-700 hover:text-blue-600">
-                Add Bike
+                + Add Bike
               </Link>
             )}
             {user && (
-              <Link to="/dashboard" className="block py-2 text-gray-700 hover:text-blue-600">
-                Dashboard
-              </Link>
+              <>
+                <Link to="/dashboard" className="block py-2 text-gray-700 hover:text-blue-600">
+                  Dashboard
+                </Link>
+                <Link to="/my-sales" className="block py-2 text-gray-700 hover:text-purple-600">
+                  📊 Sales & Purchases
+                </Link>
+              </>
             )}
             {user ? (
               <button

@@ -13,7 +13,7 @@ dotenv.config();
 const app = express();
 const server = http.createServer(app);
 
-// CORS configuration - allow multiple development URLs
+// CORS configuration - allow multiple development and production URLs
 const corsOptions = {
   origin: function(origin, callback) {
     const allowedOrigins = [
@@ -23,6 +23,7 @@ const corsOptions = {
       'http://127.0.0.1:5174',
       'http://192.168.56.1:5173',
       'http://192.168.56.1:5174',
+      'https://bikehub-uoh.vercel.app',
       process.env.FRONTEND_URL
     ];
     
@@ -30,6 +31,8 @@ const corsOptions = {
     if (!origin || origin.includes('localhost') || origin.includes('127.0.0.1') || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else if (process.env.NODE_ENV === 'development') {
+      callback(null, true);
+    } else if (allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
@@ -58,6 +61,7 @@ app.use('/api/bikes', require('./routes/bikes'));
 app.use('/api/bookings', require('./routes/bookings'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/reviews', require('./routes/reviews'));
+app.use('/api', require('./routes/sales')); // Buy/Sell module routes
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

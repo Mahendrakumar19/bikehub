@@ -14,6 +14,10 @@ import Browse from './pages/Browse'
 import AddBike from './pages/AddBike'
 import Dashboard from './pages/Dashboard'
 import EditProfile from './pages/EditProfile'
+import ShopBikes from './pages/ShopBikes'
+import BikeDetailSale from './pages/BikeDetailSale'
+import SellBike from './pages/SellBike'
+import MySales from './pages/MySales'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -53,6 +57,38 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             element={
               <ProtectedRoute>
                 <EditProfile />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/shop-bikes"
+            element={
+              <ProtectedRoute>
+                <ShopBikes />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/bike-detail/:id"
+            element={
+              <ProtectedRoute>
+                <BikeDetailSale />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/sell-bike"
+            element={
+              <ProtectedRoute>
+                <SellBike />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/my-sales"
+            element={
+              <ProtectedRoute>
+                <MySales />
               </ProtectedRoute>
             }
           />
